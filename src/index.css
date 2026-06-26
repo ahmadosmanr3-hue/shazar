@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-shazar-black font-sans text-shazar-beige antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(93, 64, 55, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(62, 39, 35, 0.12), transparent);
+  }
+
+  ::selection {
+    @apply bg-shazar-mocha/50 text-shazar-beige;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .section-eyebrow {
+    @apply text-xs font-medium tracking-[0.35em] text-shazar-gold uppercase;
+  }
+
+  .section-title {
+    @apply font-serif text-shazar-beige text-balance;
+  }
+
+  .glass-panel {
+    @apply border border-shazar-mocha/25 bg-shazar-black/60 backdrop-blur-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-none bg-gradient-to-r from-shazar-mocha to-shazar-bronze px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-shazar-beige uppercase transition-all duration-300 hover:shadow-luxury hover:brightness-110 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shazar-gold;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-none border border-shazar-mocha/50 bg-transparent px-7 py-3.5 text-xs font-medium tracking-[0.2em] text-shazar-cream uppercase transition-all duration-300 hover:border-shazar-gold/50 hover:bg-shazar-coffee/25 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shazar-gold;
+  }
+
+  .category-pill {
+    @apply shrink-0 rounded-full border border-shazar-mocha/30 bg-shazar-coffee/15 px-5 py-2.5 text-xs font-medium tracking-wider text-shazar-cream/70 uppercase transition-all duration-300 hover:border-shazar-gold/40 hover:text-shazar-beige;
+  }
+
+  .category-pill-active {
+    @apply border-shazar-gold/60 bg-gradient-to-r from-shazar-mocha/80 to-shazar-bronze/60 text-shazar-beige shadow-glow;
+  }
+
+  .product-card {
+    @apply relative flex flex-col overflow-hidden border border-shazar-mocha/15 bg-gradient-to-b from-shazar-coffee/15 to-shazar-black/40 transition-all duration-500 hover:-translate-y-2 hover:border-shazar-gold/25 hover:shadow-luxury;
+  }
+
+  .social-dummy {
+    @apply flex items-center gap-3 rounded-none border border-shazar-mocha/25 bg-shazar-coffee/10 px-6 py-4 text-sm tracking-wider text-shazar-cream/70 uppercase;
+  }
+}
